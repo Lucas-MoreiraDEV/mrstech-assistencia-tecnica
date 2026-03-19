@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MRS Tech – Assistência Técnica & Acessórios</title>
+<meta name="description" content="Conserto de celulares, tablets e notebooks em Belo Jardim. Atendimento rápido, garantia e qualidade. MRS Tech Assistência Técnica."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --green: #22c55e;
+    --green-bright: #4ade80;
+    --green-dim: #16a34a;
+    --green-glow: rgba(34,197,94,0.35);
+    --black: #060608;
+    --card: #0d0f12;
+    --card2: #111318;
+    --border: rgba(34,197,94,0.18);
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: .5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 6vw;
+    background: rgba(6,6,8,.82);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    letter-spacing: .08em;
+    color: #fff;
+  }
+
+  .nav-logo span { color: var(--green); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.4rem;
+  }
+
+  nav ul a {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: .95rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .2s;
+  }
+
+  nav ul a:hover { color: var(--green); }
+
+  .nav-cta {
+    background: var(--green);
+    color: #000 !important;
+    padding: .45rem 1.2rem;
+    border-radius: 4px;
+    font-weight: 700 !important;
+    transition: background .2s, transform .15s !important;
+  }
+
+  .nav-cta:hover { background: var(--green-bright) !important; transform: translateY(-2px); }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding: 120px 6vw 80px;
+    overflow: hidden;
+    background: #060608;
+  }
+
+  /* ── PARALLAX BG IMAGE ── */
+  #hero-parallax-img {
+    position: absolute;
+    inset: -15%;
+    width: 130%;
+    height: 130%;
+    background-image: url('https://images.unsplash.com/photo-1588702547954-4800423b0b0c?w=1800&q=80&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+    will-change: transform;
+    transition: transform .05s linear;
+    /* deep dark tint so the neon 3D pops */
+    filter: brightness(0.18) saturate(0.4);
+  }
+
+  #bg3d {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+
+  /* dark gradient overlay so text stays readable */
+  #hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 30% 50%, rgba(6,6,8,0) 0%, rgba(6,6,8,0.72) 100%),
+      linear-gradient(to right, rgba(6,6,8,0.95) 0%, rgba(6,6,8,0.55) 50%, rgba(6,6,8,0.18) 100%);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 3; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    color: var(--green);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    padding: .3rem .8rem;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .4; transform: scale(.7); }
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    line-height: .95;
+    letter-spacing: .02em;
+    color: #fff;
+    margin-bottom: 1.4rem;
+  }
+
+  h1 .accent { color: var(--green); display: block; }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 2.4rem;
+    line-height: 1.7;
+  }
+
+  .hero-sub strong { color: var(--text); font-weight: 600; }
+
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    background: var(--green);
+    color: #000;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: .85rem 2rem;
+    border-radius: 4px;
+    transition: all .2s;
+    box-shadow: 0 0 24px var(--green-glow);
+  }
+
+  .btn-primary:hover {
+    background: var(--green-bright);
+    transform: translateY(-3px);
+    box-shadow: 0 0 40px var(--green-glow);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: .85rem 2rem;
+    border-radius: 4px;
+    transition: all .2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--green); color: var(--green); transform: translateY(-3px); }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    color: var(--green);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: .85rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin-top: .2rem;
+  }
+
+  /* ── 3D PHONE ── */
+  .hero-visual {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #hero3d {
+    width: 520px;
+    height: 520px;
+    display: block;
+    filter: drop-shadow(0 0 40px rgba(34,197,94,0.25));
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--green);
+    padding: .6rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-track {
+    display: inline-flex;
+    gap: 3rem;
+    animation: ticker 20s linear infinite;
+  }
+
+  .ticker-track span {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: .15em;
+    color: #000;
+    text-transform: uppercase;
+  }
+
+  .ticker-track span.sep { color: rgba(0,0,0,.4); }
+
+  @keyframes ticker { to { transform: translateX(-50%); } }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 100px 6vw; position: relative; z-index: 1; }
+
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    color: var(--green);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+
+  h2 .green { color: var(--green); }
+
+  .section-sub {
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 3.5rem;
+    font-size: 1.05rem;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--card); }
+
+  .services-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .service-card {
+    background: var(--card);
+    padding: 1rem;
+    width: 48%;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: background .3s;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(34,197,94,.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+
+  .service-card:hover { background: #141720; }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-card:hover .service-icon { transform: scale(1.1) rotate(-5deg); box-shadow: 0 0 30px var(--green-glow); }
+
+  .service-icon {
+    width: 64px; height: 64px;
+    background: rgba(34,197,94,.1);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    transition: all .3s;
+  }
+
+  .service-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    letter-spacing: .04em;
+    color: #fff;
+    margin-bottom: .6rem;
+  }
+
+  .service-card p { font-size: .95rem; color: var(--muted); line-height: 1.6; }
+
+  .service-num {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    color: rgba(34,197,94,.3);
+    letter-spacing: .1em;
+  }
+
+  /* ── WHY US ── */
+  #why {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .why-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .gear-container {
+    position: relative;
+    width: 320px;
+    height: 320px;
+  }
+
+  .gear {
+    position: absolute;
+    border-radius: 50%;
+    border: 3px solid rgba(34,197,94,.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gear-outer {
+    inset: 0;
+    animation: spin 20s linear infinite;
+    border-style: dashed;
+  }
+
+  .gear-mid {
+    inset: 40px;
+    animation: spin 14s linear infinite reverse;
+    border-color: rgba(34,197,94,.4);
+  }
+
+  .gear-inner {
+    inset: 90px;
+    animation: spin 8s linear infinite;
+    background: rgba(34,197,94,.06);
+    border-color: var(--green);
+    font-size: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .why-items { display: flex; flex-direction: column; gap: 2rem; }
+
+  .why-item {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    padding: 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color .3s, transform .3s;
+  }
+
+  .why-item:hover { border-color: var(--green); transform: translateX(6px); }
+
+  .why-icon {
+    font-size: 1.6rem;
+    min-width: 48px;
+    height: 48px;
+    background: rgba(34,197,94,.1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .why-item h4 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: #fff;
+    letter-spacing: .04em;
+    margin-bottom: .3rem;
+  }
+
+  .why-item p { font-size: .9rem; color: var(--muted); }
+
+  /* ── PROCESS ── */
+  #process { background: var(--card); text-align: center; }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 1rem;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 74px; left: 12.5%; right: 12.5%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+    z-index: 0;
+  }
+
+  .step {
+    padding: 2rem 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-num {
+    width: 88px; height: 88px;
+    background: var(--black);
+    border: 2px solid var(--green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--green);
+    box-shadow: 0 0 30px var(--green-glow);
+    transition: transform .3s;
+  }
+
+  .step:hover .step-num { transform: scale(1.1); }
+
+  .step h4 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: #fff;
+    letter-spacing: .05em;
+    margin-bottom: .5rem;
+  }
+
+  .step p { font-size: .9rem; color: var(--muted); }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { overflow: hidden; }
+
+  .testimonials-track {
+    display: flex;
+    gap: 1.5rem;
+    animation: slide 30s linear infinite;
+    width: max-content;
+  }
+
+  .testimonials-track:hover { animation-play-state: paused; }
+
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  .tcard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2rem;
+    width: 320px;
+    flex-shrink: 0;
+    transition: border-color .3s;
+  }
+
+  .tcard:hover { border-color: var(--green); }
+
+  .stars { color: var(--green); font-size: 1.1rem; margin-bottom: .8rem; }
+
+  .tcard p { font-size: .95rem; color: var(--text); line-height: 1.6; margin-bottom: 1.2rem; }
+
+  .tcard-author { display: flex; align-items: center; gap: .8rem; }
+
+  .avatar {
+    width: 40px; height: 40px;
+    background: rgba(34,197,94,.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+  }
+
+  .author-name { font-weight: 700; font-size: .95rem; color: #fff; }
+  .author-sub { font-size: .8rem; color: var(--muted); }
+
+  /* ── CTA FINAL ── */
+  #cta {
+    position: relative;
+    text-align: center;
+    padding: 140px 6vw;
+    border-top: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  /* imagem de fundo com parallax */
+  #cta-bg {
+    position: absolute;
+    inset: 0%;
+    width: 130%;
+    height: 130%;
+    background-image: url("5.png");
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.25) saturate(0.4) contrast(1.1);
+    z-index: 0;
+    will-change: transform;
+  }
+
+  /* overlay gradiente verde neon por cima da foto */
+  #cta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 50%, rgba(34,197,94,0.08) 0%, transparent 70%),
+      linear-gradient(to bottom,
+        rgba(6,6,8,0.75) 0%,
+        rgba(6,6,8,0.45) 40%,
+        rgba(6,6,8,0.45) 60%,
+        rgba(6,6,8,0.82) 100%
+      );
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* todo conteúdo do cta fica acima dos layers */
+  #cta > *:not(#cta-bg) { position: relative; z-index: 2; }
+
+  #cta h2 { font-size: clamp(2.8rem, 6vw, 5.5rem); margin-bottom: 1.2rem; }
+  #cta p { color: var(--muted); font-size: 1.1rem; max-width: 500px; margin: 0 auto 2.5rem; }
+
+  .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    background: #25d366;
+    color: #000;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 1rem 2.4rem;
+    border-radius: 4px;
+    transition: all .2s;
+    box-shadow: 0 0 30px rgba(37,211,102,.3);
+  }
+
+  .whatsapp-btn:hover { background: #20bd5a; transform: translateY(-4px); box-shadow: 0 0 50px rgba(37,211,102,.5); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #040406;
+    border-top: 1px solid var(--border);
+    padding: 3rem 6vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: #fff;
+  }
+
+  .footer-logo span { color: var(--green); }
+
+  footer p { font-size: .85rem; color: var(--muted); }
+
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: .85rem; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--green); }
+
+  /* ── LOCATION ── */
+  #location {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+  }
+
+  .location-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .location-info { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .info-card {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.4rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color .3s, transform .3s;
+  }
+
+  .info-card:hover { border-color: var(--green); transform: translateX(5px); }
+
+  .info-icon {
+    font-size: 1.4rem;
+    min-width: 44px; height: 44px;
+    background: rgba(34,197,94,.1);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .info-card h4 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: #fff;
+    letter-spacing: .05em;
+    margin-bottom: .25rem;
+  }
+
+  .info-card p { font-size: .9rem; color: var(--muted); line-height: 1.5; }
+  .info-card a { color: var(--green); text-decoration: none; }
+  .info-card a:hover { text-decoration: underline; }
+
+  .map-wrapper {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 100%;
+    border: 1px solid var(--border);
+    box-shadow: 0 0 40px rgba(34,197,94,.08);
+  }
+
+  .map-wrapper iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    filter: grayscale(0.3) invert(1) hue-rotate(145deg) brightness(0.75) contrast(1.1);
+    transition: filter .4s;
+  }
+
+  .map-wrapper:hover iframe {
+    filter: grayscale(0) invert(1) hue-rotate(145deg) brightness(0.85) contrast(1.1);
+  }
+
+  .map-overlay-btn {
+    position: absolute;
+    bottom: 1rem; right: 1rem;
+    background: var(--green);
+    color: #000;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: .85rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: .55rem 1.2rem;
+    border-radius: 4px;
+    display: flex; align-items: center; gap: .4rem;
+    transition: background .2s, transform .2s;
+    box-shadow: 0 2px 12px rgba(0,0,0,.5);
+  }
+
+  .map-overlay-btn:hover { background: var(--green-bright); transform: translateY(-2px); }
+
+  /* ── INSTAGRAM BTN ── */
+  .instagram-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: #fff;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 1rem 2.4rem;
+    border-radius: 4px;
+    transition: all .2s;
+    box-shadow: 0 0 30px rgba(220,39,67,.3);
+  }
+
+  .instagram-btn:hover { opacity: .9; transform: translateY(-4px); box-shadow: 0 0 50px rgba(220,39,67,.5); }
+
+  /* ── FAB STACK ── */
+  .fab-stack {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    align-items: center;
+  }
+
+  /* ── FLOATING WA ── */
+  .fab-wa {
+    background: #25d366;
+    color: #fff;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,.5);
+    animation: fabpulse 2s ease-in-out infinite;
+    transition: transform .2s;
+  }
+
+  .fab-wa:hover { transform: scale(1.12); }
+
+  /* ── FLOATING IG ── */
+  .fab-ig {
+    background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: #fff;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(220,39,67,.4);
+    transition: transform .2s;
+    animation: fabpulse 2s ease-in-out infinite .5s;
+  }
+
+  .fab-ig:hover { transform: scale(1.12); }
+
+  @media (max-width: 900px) {
+    .location-grid { grid-template-columns: 1fr; }
+  }
+
+  @keyframes fabpulse {
+    0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,.5); }
+    50% { box-shadow: 0 4px 40px rgba(37,211,102,.8); }
+  }
+
+  /* ── FADE IN ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #hero {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding: 100px 5vw 60px;
+      position: relative;
+    }
+    .hero-stats { justify-content: center; }
+    .btn-group { justify-content: center; }
+
+    /* 3D phone floats behind text as absolute background */
+    .hero-visual {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2; /* behind text (z-index 3) but above bg canvas */
+      opacity: 1;
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #hero3d {
+      width: 380px !important;
+      height: 380px !important;
+    }
+
+    /* text stays fully visible above phone */
+    .hero-content {
+      position: relative;
+      z-index: 3;
+    }
+
+    #why { grid-template-columns: 1fr; position: relative; overflow: hidden; align-items: center; }
+
+    /* gear appears as ghost behind the why items */
+    .why-visual {
+      display: flex;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .gear-container { width: 540px; height: 1040px; }
+
+    .why-items { position: relative; z-index: 1; }
+
+    /* 2-column services grid on mobile */
+    .services-grid { grid-template-columns: 1fr 1fr; gap: 1px; }
+    .service-card { padding: 1.4rem 1rem; }
+    .service-card h3 { font-size: 1.1rem; }
+    .service-card p { font-size: .8rem; }
+    .service-icon { width: 48px; height: 48px; font-size: 1.4rem; }
+
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div style="display: flex; gap: 10px; align-items: center;">
+    <img src="favicon.ico" alt="logo" width="60px" height="60px">
+  <div class="nav-logo">MRS<span>TECH</span></div>
+  </div>
+  <ul>
+    <li><a href="#services">Serviços</a></li>
+    <li><a href="#why">Por Que Nós</a></li>
+    <li><a href="#process">Como Funciona</a></li>
+    <li><a href="#cta" class="nav-cta">Falar Agora</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <!-- Layer 0: parallax photo -->
+  <div id="hero-parallax-img"></div>
+  <!-- Layer 1: 3D background canvas -->
+  <canvas id="bg3d"></canvas>
+  <div class="hero-content">
+    <div class="hero-tag">Assistência Técnica Especializada</div>
+    <h1>
+      CONSERTOS<br>
+      <span class="accent">RÁPIDOS &</span>
+      GARANTIDOS
+    </h1>
+    <p class="hero-sub">
+      Seu celular, tablet ou notebook com problema? A <strong>MRS Tech</strong> resolve com agilidade, peças de qualidade e <strong>garantia em todos os serviços</strong>.
+    </p>
+    <div class="btn-group">
+      <a href="https://wa.me/5581992707465?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20o%20reparo%20do%20meu%20aparelho.%20Poderia%20me%20ajudar%3F" class="btn-primary" target="_blank">
+        💬 Falar no WhatsApp
+      </a>
+      <a href="#services" class="btn-secondary">
+        Ver Serviços →
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Clientes Atendidos</div>
+      </div>
+      <div>
+        <div class="stat-num">24h</div>
+        <div class="stat-label">Prazo Médio</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Garantia</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <canvas id="hero3d"></canvas>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>Troca de Tela</span><span class="sep">✦</span>
+    <span>Bateria</span><span class="sep">✦</span>
+    <span>Conector de Carga</span><span class="sep">✦</span>
+    <span>Câmera</span><span class="sep">✦</span>
+    <span>Placa Mãe</span><span class="sep">✦</span>
+    <span>Acessórios</span><span class="sep">✦</span>
+    <span>Software</span><span class="sep">✦</span>
+    <span>Notebook</span><span class="sep">✦</span>
+    <span>Tablet</span><span class="sep">✦</span>
+    <!-- duplicate for seamless loop -->
+    <span>Troca de Tela</span><span class="sep">✦</span>
+    <span>Bateria</span><span class="sep">✦</span>
+    <span>Conector de Carga</span><span class="sep">✦</span>
+    <span>Câmera</span><span class="sep">✦</span>
+    <span>Placa Mãe</span><span class="sep">✦</span>
+    <span>Acessórios</span><span class="sep">✦</span>
+    <span>Software</span><span class="sep">✦</span>
+    <span>Notebook</span><span class="sep">✦</span>
+    <span>Tablet</span><span class="sep">✦</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag">// O que fazemos</div>
+  <h2>NOSSOS <span class="green">SERVIÇOS</span></h2>
+  <p class="section-sub">Especialistas em todas as marcas e modelos. Do iPhone ao Android, do notebook ao tablet.</p>
+
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-num">01</div>
+      <div class="service-icon">📱</div>
+      <h3>Troca de Tela</h3>
+      <p>Display original com cores vivas e touch perfeito. Todos os modelos iPhone, Samsung, Motorola e mais.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">02</div>
+      <div class="service-icon">🔋</div>
+      <h3>Troca de Bateria</h3>
+      <p>Bateria viciando ou descarregando rápido? Substituímos com baterias de alta capacidade com garantia.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">03</div>
+      <div class="service-icon">⚡</div>
+      <h3>Conector de Carga</h3>
+      <p>Celular não carrega? Corrigimos conectores USB-C, Lightning e micro-USB no mesmo dia.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">04</div>
+      <div class="service-icon">📷</div>
+      <h3>Câmera & Sensores</h3>
+      <p>Câmera embaçada ou com defeito? Trocamos módulos de câmera frontal e traseira com precisão.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">05</div>
+      <div class="service-icon">💻</div>
+      <h3>Notebook & Tablet</h3>
+      <p>Manutenção completa em notebooks e tablets: tela, teclado, memória, SSD e sistema operacional.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">06</div>
+      <div class="service-icon">🛍️</div>
+      <h3>Acessórios</h3>
+      <p>Capas, películas, carregadores, fones e muito mais. Proteção e estilo para o seu dispositivo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div>
+    <div class="section-tag">// Por que escolher a MRS Tech</div>
+    <h2>QUALIDADE <span class="green">SEM</span> IGUAL</h2>
+    <p class="section-sub">Mais do que um conserto — uma experiência de confiança do início ao fim.</p>
+
+    <div class="why-items">
+      <div class="why-item fade-up">
+        <div class="why-icon">⚡</div>
+        <div>
+          <h4>Atendimento Rápido</h4>
+          <p>Diagnóstico na hora. A maioria dos reparos prontos no mesmo dia ou em até 24 horas.</p>
+        </div>
+      </div>
+      <div class="why-item fade-up">
+        <div class="why-icon">🛡️</div>
+        <div>
+          <h4>Garantia em Tudo</h4>
+          <p>Todos os serviços têm garantia. Peça com problema? A gente resolve sem custo extra.</p>
+        </div>
+      </div>
+      <div class="why-item fade-up">
+        <div class="why-icon">🔬</div>
+        <div>
+          <h4>Peças Originais</h4>
+          <p>Usamos apenas componentes de qualidade compatível ou originais para garantir a durabilidade.</p>
+        </div>
+      </div>
+      <div class="why-item fade-up">
+        <div class="why-icon">💬</div>
+        <div>
+          <h4>Transparência Total</h4>
+          <p>Orçamento gratuito e sem surpresas. Você aprova antes de qualquer serviço ser iniciado.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="why-visual">
+    <div class="gear-container">
+      <div class="gear gear-outer"></div>
+      <div class="gear gear-mid"></div>
+      <div class="gear gear-inner">⚙️</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-tag">// Como funciona</div>
+  <h2>4 PASSOS <span class="green">SIMPLES</span></h2>
+  <p class="section-sub" style="margin: 0 auto 4rem;">Do diagnóstico à entrega, sem complicação.</p>
+
+  <div class="process-steps">
+    <div class="step fade-up">
+      <div class="step-num">01</div>
+      <h4>Traga o Aparelho</h4>
+      <p>Leve seu dispositivo até a loja ou chame via WhatsApp.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">02</div>
+      <h4>Diagnóstico Grátis</h4>
+      <p>Avaliamos o problema e enviamos o orçamento sem cobrar nada.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">03</div>
+      <h4>Aprovação</h4>
+      <p>Você decide se quer prosseguir. Sem pressão, sem surpresas.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">04</div>
+      <h4>Pronto!</h4>
+      <p>Aparelho reparado com garantia e pronto para uso.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="padding-bottom: 40px;">
+  <div class="section-tag" style="padding: 0 0 .5rem;">// O que dizem nossos clientes</div>
+  <h2 style="margin-bottom: 3rem;">CLIENTES <span class="green">SATISFEITOS</span></h2>
+
+  <div class="testimonials-track">
+    <!-- Set 1 -->
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>"Levei meu iPhone com a tela quebrada e ficou pronto no mesmo dia. Serviço impecável e preço justo!"</p>
+      <div class="tcard-author">
+        <div class="avatar">👩</div>
+        <div>
+          <div class="author-name">Ana Paula</div>
+          <div class="author-sub">iPhone 14 Pro</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>"Notebook não ligava mais, achei que estava perdido. A MRS Tech recuperou tudo! Muito obrigado."</p>
+      <div class="tcard-author">
+        <div class="avatar">👨</div>
+        <div>
+          <div class="author-name">Carlos Eduardo</div>
+          <div class="author-sub">Notebook Dell</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>"Atendimento excelente, super rápido e com garantia. Recomendo a todos os meus amigos e família!"</p>
+      <div class="tcard-author">
+        <div class="avatar">👩</div>
+        <div>
+          <div class="author-name">Fernanda Lima</div>
+          <div class="author-sub">Samsung Galaxy S23</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>"Bateria trocada em menos de 1 hora. Meu celular voltou a durar o dia todo. Serviço top!"</p>
+      <div class="tcard-author">
+        <div class="avatar">👨</div>
+        <div>
+          <div class="author-name">Marcos Vinícius</div>
+          <div class="author-sub">Motorola Edge 30</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>"Câmera do meu celular voltou como nova! Profissionais de verdade, transparentes e com ótimo preço."</p>
+      <div class="tcard-author">
+        <div class="avatar">👩</div>
+        <div>
+          <div class="author-name">Juliana Souza</div>
+          <div class="author-sub">Xiaomi Redmi Note</div>
+        </div>
+      </div>
+    </div>
+    <!-- Set 2 duplicate for loop -->
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>"Levei meu iPhone com a tela quebrada e ficou pronto no mesmo dia. Serviço impecável e preço justo!"</p>
+      <div class="tcard-author">
+        <div class="avatar">👩</div>
+        <div>
+          <div class="author-name">Ana Paula</div>
+          <div class="author-sub">iPhone 14 Pro</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>"Notebook não ligava mais, achei que estava perdido. A MRS Tech recuperou tudo! Muito obrigado."</p>
+      <div class="tcard-author">
+        <div class="avatar">👨</div>
+        <div>
+          <div class="author-name">Carlos Eduardo</div>
+          <div class="author-sub">Notebook Dell</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>"Atendimento excelente, super rápido e com garantia. Recomendo a todos os meus amigos e família!"</p>
+      <div class="tcard-author">
+        <div class="avatar">👩</div>
+        <div>
+          <div class="author-name">Fernanda Lima</div>
+          <div class="author-sub">Samsung Galaxy S23</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>"Bateria trocada em menos de 1 hora. Meu celular voltou a durar o dia todo. Serviço top!"</p>
+      <div class="tcard-author">
+        <div class="avatar">👨</div>
+        <div>
+          <div class="author-name">Marcos Vinícius</div>
+          <div class="author-sub">Motorola Edge 30</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>"Câmera do meu celular voltou como nova! Profissionais de verdade, transparentes e com ótimo preço."</p>
+      <div class="tcard-author">
+        <div class="avatar">👩</div>
+        <div>
+          <div class="author-name">Juliana Souza</div>
+          <div class="author-sub">Xiaomi Redmi Note</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="section-tag">// Onde estamos</div>
+  <h2>NOSSA <span class="green">LOCALIZAÇÃO</span></h2>
+  <p class="section-sub">Venha nos visitar ou entre em contato. Estamos prontos para atender você!</p>
+
+  <div class="location-grid">
+    <div class="location-info">
+      <div class="info-card fade-up">
+        <div class="info-icon">📍</div>
+        <div>
+          <h4>Endereço</h4>
+          <p>Rua São Lourenço, 25<br>Centro – Belo Jardim, PE</p>
+        </div>
+      </div>
+      <div class="info-card fade-up">
+        <div class="info-icon">🕐</div>
+        <div>
+          <h4>Horário de Funcionamento</h4>
+          <p>Segunda a Sexta: <strong style="color:#fff">08h às 18h</strong><br>
+             Sábado: <strong style="color:#fff">08h às 13h</strong><br>
+             Domingo: <strong style="color:#fff">Fechado</strong></p>
+        </div>
+      </div>
+      <div class="info-card fade-up">
+        <div class="info-icon">📞</div>
+        <div>
+          <h4>Telefone & WhatsApp</h4>
+          <p><a href="tel:+5581992707465">(81) 99270-7465</a><br>
+             <a href="https://wa.me/5581992707465?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20o%20reparo%20do%20meu%20aparelho.%20Poderia%20me%20ajudar%3F" target="_blank">Clique para conversar no WhatsApp</a></p>
+        </div>
+      </div>
+      <div class="info-card fade-up">
+        <div class="info-icon">📸</div>
+        <div>
+          <h4>Instagram</h4>
+          <p><a href="https://instagram.com/marquinhos_mrstech" target="_blank">@marquinhos_mrstech</a><br>
+             Acompanhe nosso trabalho e novidades!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-wrapper fade-up">
+      <!-- Substitua o src pelo embed do seu endereço real no Google Maps -->
+      <!-- Para gerar: maps.google.com → seu endereço → Compartilhar → Incorporar um mapa → Copie o src do iframe -->
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3927.8!2d-36.4260!3d-8.3562!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zUnVhIFPDo28gTG91cmVuw6dvLCAyNSAtIENlbnRybywgQmVsbyBKYXJkaW0gLSBQRQ!5e0!3m2!1spt-BR!2sbr!4v1700000000001&q=Rua+S%C3%A3o+Louren%C3%A7o+25+Centro+Belo+Jardim+PE"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Localização MRS Tech"
+      ></iframe>
+      <a href="https://maps.google.com/?q=Rua+Sao+Lourenco+25+Centro+Belo+Jardim+PE" target="_blank" class="map-overlay-btn">
+        📍 Abrir no Google Maps
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div id="cta-bg"></div>
+  <div class="section-tag">// Fale conosco agora</div>
+  <h2>PRONTO PARA <span class="green">RESOLVER</span>?</h2>
+  <p>Diagnóstico gratuito e sem compromisso. Entre em contato agora e resolva seu problema hoje mesmo.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/5581992707465?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20o%20reparo%20do%20meu%20aparelho.%20Poderia%20me%20ajudar%3F" class="whatsapp-btn" target="_blank">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Falar no WhatsApp
+    </a>
+    <a href="https://instagram.com/marquinhos_mrstech" class="instagram-btn" target="_blank">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      Instagram
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MRS<span>TECH</span></div>
+  <p>© 2025 MRS Tech Assistência Técnica & Acessórios. Todos os direitos reservados.</p>
+  <div class="footer-links">
+    <a href="#services">Serviços</a>
+    <a href="#location">Localização</a>
+    <a href="#cta">Contato</a>
+  </div>
+</footer>
+
+<!-- FAB STACK: WhatsApp + Instagram -->
+<div class="fab-stack">
+  <a href="https://wa.me/5581992707465?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20o%20reparo%20do%20meu%20aparelho.%20Poderia%20me%20ajudar%3F" class="fab-wa" target="_blank" title="WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  // ── SCROLL FADE IN ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 100);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ── PARALLAX BACKGROUND IMAGE ──
+  const parallaxImg = document.getElementById('hero-parallax-img');
+  if (parallaxImg) {
+    const movePx = (dx, dy) => {
+      parallaxImg.style.transform = `translate(${dx}px, ${dy}px) scale(1.1)`;
+    };
+    document.addEventListener('mousemove', e => {
+      const dx = (e.clientX / window.innerWidth  - 0.5) * 18;
+      const dy = (e.clientY / window.innerHeight - 0.5) * 12;
+      movePx(dx, dy);
+    });
+    document.addEventListener('touchmove', e => {
+      const t0 = e.touches[0];
+      const dx = (t0.clientX / window.innerWidth  - 0.5) * 18;
+      const dy = (t0.clientY / window.innerHeight - 0.5) * 12;
+      movePx(dx, dy);
+    }, { passive: true });
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const heroH   = document.getElementById('hero').offsetHeight;
+      if (scrollY < heroH) {
+        const pct = scrollY / heroH;
+        parallaxImg.style.transform = `translateY(${pct * 120}px) scale(1.15)`;
+      }
+    });
+  }
+
+  // ── CTA PARALLAX ──
+  const ctaBg = document.getElementById('cta-bg');
+  if (ctaBg) {
+    window.addEventListener('scroll', () => {
+      const cta   = document.getElementById('cta');
+      const rect  = cta.getBoundingClientRect();
+      const viewH = window.innerHeight;
+      if (rect.bottom > 0 && rect.top < viewH) {
+        const pct = (viewH - rect.top) / (viewH + rect.height);
+        ctaBg.style.transform = `translateY(${(pct - 0.5) * 80}px) scale(1.12)`;
+      }
+    }, { passive: true });
+  }
+
+  // ════════════════════════════════════════
+  //  BG SCENE — full-hero background
+  // ════════════════════════════════════════
+  (function initBG() {
+    const hero = document.getElementById('hero');
+    const bgCanvas = document.getElementById('bg3d');
+    if (!bgCanvas || !hero) return;
+    const renderer = new THREE.WebGLRenderer({ canvas: bgCanvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 200);
+    camera.position.set(0, 0, 22);
+    function resize() {
+      const w = hero.clientWidth, h = hero.clientHeight;
+      renderer.setSize(w, h);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.2));
+    const gl1 = new THREE.PointLight(0x22c55e, 6, 60);
+    gl1.position.set(8, 6, 10); scene.add(gl1);
+    const gl2 = new THREE.PointLight(0x3b82f6, 3, 50);
+    gl2.position.set(-10, -4, 8); scene.add(gl2);
+    const gl3 = new THREE.PointLight(0x22c55e, 2, 40);
+    gl3.position.set(0, -8, 5); scene.add(gl3);
+
+    const objects = [];
+    function addObj(geo, mat, x, y, z, rx, ry, rz) {
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(x, y, z);
+      mesh.rotation.set(rx, ry, rz);
+      scene.add(mesh);
+      objects.push({ mesh, speed: 0.003 + Math.random() * 0.007, floatAmp: 0.3 + Math.random() * 0.5, floatOff: Math.random() * Math.PI * 2 });
+      return mesh;
+    }
+
+    const phoneMat = new THREE.MeshStandardMaterial({ color: 0x0d0f14, metalness: 0.9, roughness: 0.12, emissive: 0x071a0b, emissiveIntensity: 0.3 });
+    const scrMat   = new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x22c55e, emissiveIntensity: 0.25, roughness: 0.5 });
+    const emat     = new THREE.LineBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.5 });
+    [[6,2,0,0.3,-0.4,0],[-7,-1,-2,-0.2,0.5,0.1],[2,-4,-4,0.5,0.2,0],[-3,5,-3,-0.3,-0.6,0.2]].forEach(([x,y,z,rx,ry,rz]) => {
+      const b = addObj(new THREE.BoxGeometry(0.9,1.8,0.09), phoneMat, x,y,z,rx,ry,rz);
+      const s = new THREE.Mesh(new THREE.BoxGeometry(0.76,1.5,0.01), scrMat); s.position.z=0.05; b.add(s);
+      b.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(0.9,1.8,0.09)), emat));
+    });
+
+    const cbMat = new THREE.MeshStandardMaterial({ color: 0x071a0f, metalness: 0.6, roughness: 0.3, emissive: 0x0a2a14, emissiveIntensity: 0.4 });
+    [[-5,4,-6,0.2,0.3,0],[8,-3,-8,-0.3,-0.4,0.1],[-9,-5,-5,0.4,0.1,0.2]].forEach(([x,y,z,rx,ry,rz]) => {
+      const board = addObj(new THREE.BoxGeometry(2.4,1.6,0.06), cbMat, x,y,z,rx,ry,rz);
+      for (let i=0;i<6;i++) {
+        const tr = new THREE.Mesh(new THREE.BoxGeometry(0.8+Math.random()*0.6,0.025,0.01), new THREE.MeshBasicMaterial({color:0x22c55e,transparent:true,opacity:0.55}));
+        tr.position.set((Math.random()-.5)*1.8,(Math.random()-.5)*1.2,0.04); board.add(tr);
+      }
+    });
+
+    const tMat1 = new THREE.MeshStandardMaterial({ color:0x22c55e, emissive:0x22c55e, emissiveIntensity:0.4, metalness:0.7, roughness:0.2 });
+    [[-2,6,-8,1.2,0.4,0],[9,4,-10,0.5,1.1,0.3],[-8,-6,-7,0.8,-0.5,0.2]].forEach(([x,y,z,rx,ry,rz]) => addObj(new THREE.TorusGeometry(1.1,0.06,8,48),tMat1,x,y,z,rx,ry,rz));
+    const tMat2 = new THREE.MeshStandardMaterial({ color:0x3b82f6, emissive:0x3b82f6, emissiveIntensity:0.3, metalness:0.5, roughness:0.3 });
+    [[4,-6,-6,1.0,0.6,0],[-6,3,-9,-0.7,0.3,0.5]].forEach(([x,y,z,rx,ry,rz]) => addObj(new THREE.TorusGeometry(0.7,0.05,8,32),tMat2,x,y,z,rx,ry,rz));
+
+    const gemMat = new THREE.MeshStandardMaterial({ color:0x22c55e, emissive:0x22c55e, emissiveIntensity:0.2, metalness:1, roughness:0.0 });
+    const gemWire = new THREE.MeshBasicMaterial({ color:0x22c55e, wireframe:true, transparent:true, opacity:0.3 });
+    const icoG = new THREE.IcosahedronGeometry(0.55,0);
+    [[5,6,-5,0.3,0.5,0],[-4,-2,-7,0.8,0.2,0.4],[10,-2,-4,0.2,0.9,0.1]].forEach(([x,y,z,rx,ry,rz]) => { addObj(icoG,gemMat,x,y,z,rx,ry,rz); addObj(icoG,gemWire,x,y,z,rx,ry,rz); });
+
+    const octMat = new THREE.MeshStandardMaterial({ color:0x1e40af, emissive:0x1e40af, emissiveIntensity:0.35, metalness:0.9, roughness:0.1 });
+    [[-9,2,-3,0.4,0.2,0],[3,7,-7,0.1,0.7,0.3]].forEach(([x,y,z,rx,ry,rz]) => addObj(new THREE.OctahedronGeometry(0.5,0),octMat,x,y,z,rx,ry,rz));
+
+    const wsMat = new THREE.MeshBasicMaterial({ color:0x22c55e, wireframe:true, transparent:true, opacity:0.18 });
+    [[-5,-4,-10,0,0,0],[7,5,-12,0,0,0],[0,-7,-6,0,0,0]].forEach(([x,y,z,rx,ry,rz]) => addObj(new THREE.SphereGeometry(1.2,12,12),wsMat,x,y,z,rx,ry,rz));
+
+    // connection lines
+    [[6,2,0],[-5,4,-6],[-7,-1,-2],[4,-6,-6],[5,6,-5],[-4,-2,-7]].reduce((a,b,i,arr) => { if(i%2===1){const pts=[new THREE.Vector3(...arr[i-1]),new THREE.Vector3(...b)];const g=new THREE.BufferGeometry().setFromPoints(pts);scene.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:0x22c55e,transparent:true,opacity:0.1})));}return b; });
+
+    // particles
+    const pCount=400, pPos=new Float32Array(pCount*3);
+    for(let i=0;i<pCount;i++){pPos[i*3]=(Math.random()-.5)*60;pPos[i*3+1]=(Math.random()-.5)*40;pPos[i*3+2]=(Math.random()-.5)*30-5;}
+    const pGeo=new THREE.BufferGeometry();pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+    scene.add(new THREE.Points(pGeo,new THREE.PointsMaterial({color:0x22c55e,size:0.06,transparent:true,opacity:0.45,sizeAttenuation:true})));
+
+    // grid floor
+    const grid=new THREE.GridHelper(60,30,0x22c55e,0x22c55e);
+    grid.material.opacity=0.06;grid.material.transparent=true;grid.position.y=-10;grid.position.z=-5;scene.add(grid);
+
+    let mx=0,my=0;
+    document.addEventListener('mousemove',e=>{mx=(e.clientX/window.innerWidth-.5)*2;my=(e.clientY/window.innerHeight-.5)*2;});
+    // touch support for mobile
+    document.addEventListener('touchmove',e=>{
+      const t0=e.touches[0];
+      mx=(t0.clientX/window.innerWidth-.5)*2;
+      my=(t0.clientY/window.innerHeight-.5)*2;
+    },{passive:true});
+
+    let t=0;
+    function bgAnimate(){
+      requestAnimationFrame(bgAnimate); t+=0.008;
+      camera.position.x+=(mx*1.5-camera.position.x)*0.02;
+      camera.position.y+=(-my*1.0-camera.position.y)*0.02;
+      camera.lookAt(0,0,0);
+      objects.forEach(({mesh,speed,floatAmp,floatOff})=>{mesh.rotation.x+=speed*0.5;mesh.rotation.y+=speed;mesh.position.y+=Math.sin(t+floatOff)*floatAmp*0.005;});
+      gl1.intensity=5+Math.sin(t*1.2)*2;
+      gl3.position.x=Math.sin(t*0.4)*8;gl3.position.z=Math.cos(t*0.4)*8;
+      renderer.render(scene,camera);
+    }
+    bgAnimate();
+  })();
+
+  // ── THREE.JS 3D PHONE ──
+  const canvas = document.getElementById('hero3d');
+  if (canvas) {
+    const isMobile = window.innerWidth <= 900;
+    const W = isMobile ? 320 : 520;
+    const H = isMobile ? 320 : 520;
+    canvas.width = W; canvas.height = H;
+    canvas.style.width  = W + 'px';
+    canvas.style.height = H + 'px';
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setSize(W, H);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, W / H, 0.1, 100);
+    camera.position.set(0, 0, 5.5);
+
+    // ── PHONE BODY ──
+    const bodyGeo = new THREE.BoxGeometry(1.8, 3.6, 0.18, 1, 1, 1);
+    // round edges via custom shape
+    const bodyMat = new THREE.MeshStandardMaterial({
+      color: 0x0d0f14,
+      metalness: 0.85,
+      roughness: 0.15,
+      envMapIntensity: 1,
+    });
+    const phoneBody = new THREE.Mesh(bodyGeo, bodyMat);
+    scene.add(phoneBody);
+
+    // ── SCREEN ──
+    const screenGeo = new THREE.BoxGeometry(1.58, 3.2, 0.01);
+    const screenMat = new THREE.MeshStandardMaterial({
+      color: 0x071a0b,
+      emissive: 0x0a3018,
+      emissiveIntensity: 0.6,
+      metalness: 0.1,
+      roughness: 0.3,
+    });
+    const screen = new THREE.Mesh(screenGeo, screenMat);
+    screen.position.z = 0.1;
+    scene.add(screen);
+
+    // ── SCREEN GLOW PLANE ──
+    const glowGeo = new THREE.PlaneGeometry(1.4, 2.8);
+    const glowMat = new THREE.MeshBasicMaterial({
+      color: 0x22c55e,
+      transparent: true,
+      opacity: 0.04,
+    });
+    const glowPlane = new THREE.Mesh(glowGeo, glowMat);
+    glowPlane.position.z = 0.12;
+    scene.add(glowPlane);
+
+    // ── NOTCH ──
+    const notchGeo = new THREE.BoxGeometry(0.5, 0.12, 0.02);
+    const notchMat = new THREE.MeshStandardMaterial({ color: 0x060608, roughness: 1 });
+    const notch = new THREE.Mesh(notchGeo, notchMat);
+    notch.position.set(0, 1.62, 0.13);
+    scene.add(notch);
+
+    // ── CAMERA MODULE ──
+    const camGeo = new THREE.BoxGeometry(0.48, 0.28, 0.06);
+    const camMat = new THREE.MeshStandardMaterial({ color: 0x111318, metalness: 0.9, roughness: 0.1 });
+    const camModule = new THREE.Mesh(camGeo, camMat);
+    camModule.position.set(-0.5, 1.3, -0.12);
+    scene.add(camModule);
+
+    // camera lenses
+    [-0.08, 0.08].forEach(ox => {
+      const lensGeo = new THREE.CylinderGeometry(0.07, 0.07, 0.04, 32);
+      const lensMat = new THREE.MeshStandardMaterial({ color: 0x050810, metalness: 1, roughness: 0.05 });
+      const lens = new THREE.Mesh(lensGeo, lensMat);
+      lens.rotation.x = Math.PI / 2;
+      lens.position.set(-0.5 + ox, 1.3, -0.16);
+      scene.add(lens);
+      // lens ring
+      const ringGeo = new THREE.TorusGeometry(0.075, 0.01, 8, 32);
+      const ringMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x22c55e, emissiveIntensity: 0.5 });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.position.set(-0.5 + ox, 1.3, -0.14);
+      scene.add(ring);
+    });
+
+    // ── SIDE BUTTONS ──
+    const btnGeo = new THREE.BoxGeometry(0.04, 0.22, 0.06);
+    const btnMat = new THREE.MeshStandardMaterial({ color: 0x1a1d24, metalness: 0.9, roughness: 0.2 });
+    [0.9, 0.6].forEach(y => {
+      const btn = new THREE.Mesh(btnGeo, btnMat);
+      btn.position.set(0.92, y, 0);
+      scene.add(btn);
+    });
+    const volBtn = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.35, 0.06), btnMat);
+    volBtn.position.set(-0.92, 0.5, 0);
+    scene.add(volBtn);
+
+    // ── EDGE GLOW (emissive border) ──
+    const edgeGeo = new THREE.EdgesGeometry(bodyGeo);
+    const edgeMat = new THREE.LineBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.35 });
+    const edges = new THREE.LineSegments(edgeGeo, edgeMat);
+    scene.add(edges);
+
+    // ── FLOATING PARTICLES ──
+    const particleCount = 120;
+    const positions = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i++) {
+      positions[i * 3]     = (Math.random() - 0.5) * 8;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 8;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 4 - 1;
+    }
+    const partGeo = new THREE.BufferGeometry();
+    partGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const partMat = new THREE.PointsMaterial({ color: 0x22c55e, size: 0.04, transparent: true, opacity: 0.6 });
+    const particles = new THREE.Points(partGeo, partMat);
+    scene.add(particles);
+
+    // ── ORBIT RING ──
+    const torusGeo = new THREE.TorusGeometry(2.1, 0.012, 8, 120);
+    const torusMat = new THREE.MeshBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.25 });
+    const torus1 = new THREE.Mesh(torusGeo, torusMat);
+    torus1.rotation.x = Math.PI / 2.4;
+    scene.add(torus1);
+
+    const torusGeo2 = new THREE.TorusGeometry(1.7, 0.008, 8, 120);
+    const torusMat2 = new THREE.MeshBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.12 });
+    const torus2 = new THREE.Mesh(torusGeo2, torusMat2);
+    torus2.rotation.x = Math.PI / 2.3;
+    torus2.rotation.z = 0.4;
+    scene.add(torus2);
+
+    // orbiting dot
+    const dotGeo = new THREE.SphereGeometry(0.02, 16, 16);
+    const dotMat = new THREE.MeshBasicMaterial({ color: 0x4ade80 });
+    const orbitDot = new THREE.Mesh(dotGeo, dotMat);
+    scene.add(orbitDot);
+
+    // ── LIGHTS ──
+    const ambient = new THREE.AmbientLight(0xffffff, 0.3);
+    scene.add(ambient);
+
+    const greenLight = new THREE.PointLight(0x22c55e, 3, 10);
+    greenLight.position.set(2, 2, 3);
+    scene.add(greenLight);
+
+    const blueLight = new THREE.PointLight(0x3b82f6, 1.5, 8);
+    blueLight.position.set(-3, -1, 2);
+    scene.add(blueLight);
+
+    const rimLight = new THREE.DirectionalLight(0xffffff, 0.8);
+    rimLight.position.set(0, 5, 2);
+    scene.add(rimLight);
+
+    // ── MOUSE & TOUCH INTERACTION ──
+    let mouseX = 0, mouseY = 0;
+    let targetX = 0, targetY = 0;
+    document.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+    document.addEventListener('touchmove', (e) => {
+      const t0 = e.touches[0];
+      mouseX = (t0.clientX / window.innerWidth  - 0.5) * 2;
+      mouseY = (t0.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    // ── ANIMATE ──
+    let t = 0;
+    function animate() {
+      requestAnimationFrame(animate);
+      t += 0.012;
+
+      // smooth mouse follow
+      targetX += (mouseX - targetX) * 0.05;
+      targetY += (mouseY - targetY) * 0.05;
+
+      // phone rotation
+      const group = [phoneBody, screen, glowPlane, notch, edges, camModule];
+      scene.children.forEach(child => {
+        if (child === particles || child === torus1 || child === torus2) return;
+        if (child === orbitDot) return;
+      });
+
+      phoneBody.rotation.y = targetX * 0.5 + Math.sin(t * 0.4) * 0.15;
+      phoneBody.rotation.x = -targetY * 0.25 + Math.sin(t * 0.3) * 0.08;
+      phoneBody.position.y = Math.sin(t * 0.6) * 0.12;
+
+      screen.rotation.y = phoneBody.rotation.y;
+      screen.rotation.x = phoneBody.rotation.x;
+      screen.position.y = phoneBody.position.y;
+
+      glowPlane.rotation.y = phoneBody.rotation.y;
+      glowPlane.rotation.x = phoneBody.rotation.x;
+      glowPlane.position.y = phoneBody.position.y;
+
+      notch.rotation.y = phoneBody.rotation.y;
+      notch.rotation.x = phoneBody.rotation.x;
+      notch.position.y = 1.62 + phoneBody.position.y;
+
+      edges.rotation.y = phoneBody.rotation.y;
+      edges.rotation.x = phoneBody.rotation.x;
+      edges.position.y = phoneBody.position.y;
+
+      camModule.rotation.y = phoneBody.rotation.y;
+      camModule.rotation.x = phoneBody.rotation.x;
+      camModule.position.y = 1.3 + phoneBody.position.y;
+
+      // torus spin
+      torus1.rotation.z += 0.003;
+      torus2.rotation.z -= 0.002;
+
+      // orbiting dot — segue exatamente o torus1
+      const angle = t * 0.8;
+      const localPoint = new THREE.Vector3(
+        Math.cos(angle) * 2.1,
+        Math.sin(angle) * 2.1,
+        0
+      );
+      torus1.updateMatrixWorld();
+      localPoint.applyMatrix4(torus1.matrixWorld);
+      orbitDot.position.copy(localPoint);
+      
+      // particles drift
+      particles.rotation.y += 0.001;
+
+      // green light pulse
+      greenLight.intensity = 2.5 + Math.sin(t * 1.5) * 0.8;
+      glowMat.opacity = 0.04 + Math.sin(t * 1.2) * 0.02;
+
+      renderer.render(scene, camera);
+    }
+    animate();
+  }
+</script>
+
+</body>
+</html>
